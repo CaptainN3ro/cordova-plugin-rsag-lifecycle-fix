@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-rsag-lifecycle-fix"
+        version="1.0.0">
+    <name>RSAG Lifecycle Fix</name>
+    <description>Erzwingt die Android-Varianten von androidx.lifecycle runtime/viewmodel (statt desktop).</description>
+    <license>MIT</license>
+
+    <engines>
+        <engine name="cordova-android" version=">=13.0.0" />
+    </engines>
+
+    <platform name="android">
+        <framework src="src/android/lifecycle-fix.gradle" custom="true" type="gradleReference" />
+    </platform>
+</plugin>

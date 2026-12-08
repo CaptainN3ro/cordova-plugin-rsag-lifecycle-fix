@@ -1,0 +1,18 @@
+// Ersetzt die Desktop-/JVM-Varianten von AndroidX Lifecycle durch die Android-Varianten.
+// Hintergrund: tsbackgroundfetch (cordova-plugin-background-fetch) zieht Lifecycle 2.8.5;
+// im Build landeten lifecycle-runtime und lifecycle-viewmodel als Desktop-Variante im APK,
+// wodurch androidx.lifecycle.ReportFragment fehlt und die App beim Start abstuerzt.
+
+def rsagLifecycleVersion = "2.8.5"
+
+configurations.all {
+    resolutionStrategy.dependencySubstitution {
+        substitute module("androidx.lifecycle:lifecycle-runtime-desktop") using module("androidx.lifecycle:lifecycle-runtime-android:${rsagLifecycleVersion}")
+        substitute module("androidx.lifecycle:lifecycle-viewmodel-desktop") using module("androidx.lifecycle:lifecycle-viewmodel-android:${rsagLifecycleVersion}")
+    }
+}
+
+dependencies {
+    implementation "androidx.lifecycle:lifecycle-runtime-android:${rsagLifecycleVersion}"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-android:${rsagLifecycleVersion}"
+}
