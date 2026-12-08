@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         id="cordova-plugin-rsag-lifecycle-fix"
-        version="1.0.0">
+        version="1.1.0">
     <name>RSAG Lifecycle Fix</name>
-    <description>Erzwingt die Android-Varianten von androidx.lifecycle runtime/viewmodel (statt desktop).</description>
+    <description>Erzwingt die Android-Varianten von androidx.lifecycle (statt desktop) und haelt den WebView-Renderer im Hintergrund aktiv.</description>
     <license>MIT</license>
 
     <engines>
@@ -12,5 +12,14 @@
 
     <platform name="android">
         <framework src="src/android/lifecycle-fix.gradle" custom="true" type="gradleReference" />
+
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="RendererPriority">
+                <param name="android-package" value="org.lifecyclefix.cordova.RendererPriority" />
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+
+        <source-file src="src/android/RendererPriority.java" target-dir="src/org/lifecyclefix/cordova" />
     </platform>
 </plugin>
