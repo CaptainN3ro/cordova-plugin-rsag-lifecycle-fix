@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         id="cordova-plugin-rsag-lifecycle-fix"
-        version="1.1.0">
+        version="1.2.0">
     <name>RSAG Lifecycle Fix</name>
     <description>Erzwingt die Android-Varianten von androidx.lifecycle (statt desktop) und haelt den WebView-Renderer im Hintergrund aktiv.</description>
     <license>MIT</license>
